@@ -69,8 +69,6 @@ services:
     restart: unless-stopped
     tty: true
     working_dir: /app
-    environment:
-      PHP_MEMORY_LIMIT: 2048M
     ports:
       - 8001:8001
     volumes:
