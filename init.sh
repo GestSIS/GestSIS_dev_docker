@@ -7,6 +7,7 @@ echo ""
 # Clone des différents modules (submodules)
 echo "📦 Initialisation des sous-modules..."
 git submodule update --init --recursive
+git submodule foreach --quiet 'git switch -q main'
 echo "✓ Sous-modules initialisés"
 echo ""
 
@@ -23,12 +24,12 @@ fi
 echo ""
 
 # Configuration de tous les services
-echo "⚙️  Configuration des services..."
+echo "⚙️  Configuration des services (les .env existants sont conservés)..."
 
 # GestSIS Auth
 if [ -d "GestSIS_Auth" ]; then
     echo "  → GestSIS Auth"
-    cp ./GestSIS_Auth/.env.docker ./GestSIS_Auth/.env
+    [ -f ./GestSIS_Auth/.env ] || cp ./GestSIS_Auth/.env.docker ./GestSIS_Auth/.env
     mkdir -p ./GestSIS_Auth/storage/keys
     cp ./rsa_keys/auth-private.key ./GestSIS_Auth/storage/keys/auth-private.key
     cp ./rsa_keys/auth-public.key ./GestSIS_Auth/storage/keys/auth-public.key
@@ -37,7 +38,7 @@ fi
 # GestSIS API
 if [ -d "GestSIS_API" ]; then
     echo "  → GestSIS API"
-    cp ./GestSIS_API/.env.docker ./GestSIS_API/.env
+    [ -f ./GestSIS_API/.env ] || cp ./GestSIS_API/.env.docker ./GestSIS_API/.env
     mkdir -p ./GestSIS_API/storage/keys
     cp ./rsa_keys/auth-public.key ./GestSIS_API/storage/keys/auth-public.key
 fi
@@ -45,13 +46,13 @@ fi
 # GestSIS APP
 if [ -d "GestSIS_APP" ]; then
     echo "  → GestSIS APP"
-    cp ./GestSIS_APP/.env.docker ./GestSIS_APP/.env.local
+    [ -f ./GestSIS_APP/.env.local ] || cp ./GestSIS_APP/.env.docker ./GestSIS_APP/.env.local
 fi
 
 # GestSIS Alarm
 if [ -d "GestSIS_Alarm" ]; then
     echo "  → GestSIS Alarm"
-    cp ./GestSIS_Alarm/.env.docker ./GestSIS_Alarm/.env
+    [ -f ./GestSIS_Alarm/.env ] || cp ./GestSIS_Alarm/.env.docker ./GestSIS_Alarm/.env
     mkdir -p ./GestSIS_Alarm/storage/keys
     cp ./rsa_keys/auth-public.key ./GestSIS_Alarm/storage/keys/auth-public.key
 fi

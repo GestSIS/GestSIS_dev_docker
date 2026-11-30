@@ -3,10 +3,8 @@ services:
     build:
       context: ./GestSIS_Doc
       dockerfile: Dockerfile
-    image: retype:1.0
     container_name: gestsis-doc
     restart: unless-stopped
-    tty: true
     working_dir: /app
     ports:
       - 8081:8081
@@ -22,10 +20,8 @@ services:
     build:
       context: ./GestSIS_APP
       dockerfile: Dockerfile
-    image: vue-dev:2.3
     container_name: gestsis-app
     restart: unless-stopped
-    tty: true
     working_dir: /app
     ports:
       - 8080:8080
@@ -43,31 +39,28 @@ services:
     build:
       context: ./GestSIS_API
       dockerfile: Dockerfile
-    image: laravel-api:2.5
     container_name: gestsis-api
     restart: unless-stopped
-    tty: true
     working_dir: /app
     ports:
       - 8000:8000
-      - 5000:5000
     volumes:
       - ./GestSIS_API:/app
     networks:
       - gestsis
     depends_on:
-      - db
-      - valkey
+      db:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
     command: bash -c "composer install && php artisan dbs:init && php artisan serve --host=0.0.0.0 --port=8000"
 
   auth:
     build:
       context: ./GestSIS_Auth
       dockerfile: Dockerfile
-    image: laravel-auth:2.3
     container_name: gestsis-auth
     restart: unless-stopped
-    tty: true
     working_dir: /app
     ports:
       - 8001:8001
@@ -76,18 +69,18 @@ services:
     networks:
       - gestsis
     depends_on:
-      - db
-      - valkey
+      db:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
     command: bash -c "composer install && php artisan migrate:fresh --seed && php artisan serve --host=0.0.0.0 --port=8001"
 
   alarm:
     build:
       context: ./GestSIS_Alarm
       dockerfile: Dockerfile
-    image: python-dev:1.3
     container_name: gestsis-alarm
     restart: unless-stopped
-    tty: true
     working_dir: /app
     ports:
       - 8002:8002
@@ -95,6 +88,9 @@ services:
       - ./GestSIS_Alarm:/app
     networks:
       - gestsis
+    depends_on:
+      db:
+        condition: service_healthy
     command: >
       sh -c "uv sync --locked && uv run _scripts/init.py -f && uv run manage.py migrate && uv run manage.py loaddata sis && uv run manage.py runserver 0.0.0.0:8002"
 
@@ -102,7 +98,6 @@ services:
     image: mysql:8.4
     container_name: gestsis-db
     restart: unless-stopped
-    tty: true
     # Dev/test only: durability traded for speed (no fsync per commit, no binlog, no doublewrite, single shared tablespace)
     command: >
       --innodb-flush-log-at-trx-commit=0
@@ -110,10 +105,11 @@ services:
       --innodb-doublewrite=OFF
       --innodb-file-per-table=OFF
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"] # TCP : faux positif évité pendant l'init (socket seul)
       interval: 10s
       timeout: 5s
       retries: 5
+      start_period: 120s
     environment:
       MYSQL_DATABASE: gestsis
       MYSQL_ROOT_PASSWORD: pwd # Dev only — change in production
