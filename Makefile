@@ -19,7 +19,7 @@ help:
 	@echo "  make logs-api   - Logs de l'API Laravel"
 	@echo "  make logs-auth  - Logs de l'Auth Laravel"
 	@echo "  make logs-alarm - Logs du service Alarm Django"
-	@echo "  make logs-doc   - Logs de la documentation Retype"
+	@echo "  make logs-doc   - Logs de la documentation VitePress"
 	@echo "  make logs-db    - Logs de MySQL"
 	@echo ""
 	@echo "Rebuild par service:"

@@ -14,7 +14,7 @@ services:
       - pnpm-cache:/pnpm-store
     networks:
       - gestsis
-    command: sh -c "pnpm install --store-dir /pnpm-store && pnpm docs:dev --port 8081 --host 0.0.0.0"
+    command: sh -c "pnpm install --store-dir /pnpm-store && pnpm dev --host --port 8081"
 
   app:
     build:

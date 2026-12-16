@@ -44,7 +44,7 @@ Le script d'initialisation va:
 | **API**   | http://localhost:8000 | API principale Laravel             |
 | **Auth**  | http://localhost:8001 | Service d'authentification Laravel |
 | **Alarm** | http://localhost:8002 | Service d'alarmes Django           |
-| **Doc**   | http://localhost:8081 | Documentation Retype               |
+| **Doc**   | http://localhost:8081 | Documentation VitePress            |
 
 > **Mobile n'est pas dans ce `docker-compose.yml`** : `GestSIS_Mobile` (Ionic Vue) a son propre `docker-compose.yml`. Voir [GestSIS_Mobile/README.md](GestSIS_Mobile/README.md) (dev sur `:8100`).
 
@@ -84,7 +84,7 @@ GestSIS_dev_docker/
 ├── GestSIS_API/        # API principale (Laravel)
 ├── GestSIS_APP/        # Interface utilisateur (Vue.js)
 ├── GestSIS_Alarm/      # Service d'alarmes (Django)
-├── GestSIS_Doc/        # Documentation (Retype)
+├── GestSIS_Doc/        # Documentation (VitePress)
 ├── docker-compose.yml  # Orchestration Docker
 ├── Makefile           # Commandes simplifiées
 └── init.sh            # Script d'initialisation

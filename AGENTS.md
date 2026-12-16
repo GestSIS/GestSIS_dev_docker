@@ -12,7 +12,7 @@ Environnement de développement de GestSIS. Ce dépôt **n'est pas une applicati
 | API     | `gestsis-api`   | `api`           | 8000 | Laravel + PHP                  | [GestSIS_API/AGENTS.md](GestSIS_API/AGENTS.md)     |
 | Auth    | `gestsis-auth`  | `auth`          | 8001 | Laravel + JWT (RSA)            | [GestSIS_Auth/AGENTS.md](GestSIS_Auth/AGENTS.md)   |
 | Alarm   | `gestsis-alarm` | `alarm`         | 8002 | Django + DRF, gestion via `uv` | [GestSIS_Alarm/AGENTS.md](GestSIS_Alarm/AGENTS.md) |
-| Doc     | `gestsis-doc`   | `doc`           | 8081 | Retype                         | [GestSIS_Doc/README.md](GestSIS_Doc/README.md)     |
+| Doc     | `gestsis-doc`   | `doc`           | 8081 | VitePress                      | [GestSIS_Doc/README.md](GestSIS_Doc/README.md)     |
 | Mobile  | `gestsis-mobile`| — (compose propre, voir ci-dessous) | 8100 | Ionic Vue + Capacitor (Android) | [GestSIS_Mobile/AGENTS.md](GestSIS_Mobile/AGENTS.md) |
 | DB      | `gestsis-db`    | `db`            | 3306 | MySQL (partagée)               | —                                                  |
 | Valkey  | `gestsis-valkey`| `valkey`        | 6379 (réseau interne) | Valkey 9 (cache, sans persistance) | —                                  |
